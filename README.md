@@ -43,13 +43,53 @@ Python, pandas, NumPy, Matplotlib and Jupyter Notebook.
 
 ## Data availability
 
-Input datasets are included in this repository.
+## Data source and access
 
-Data-source links and detailed setup instructions will be added
-after their accuracy and redistribution conditions are checked.
+This project uses French road-accident data published by the
+Ministère de l’Intérieur on data.gouv.fr, extracted from the
+national BAAC road-accident database administered by ONISR.
 
-The notebook cannot currently be run from this repository alone
-without the required input files.
+Source:
+https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025
+
+Licence: Licence Ouverte / Open Licence.
+
+### Download instructions
+
+1. Open the source page above.
+2. In the dataset's files section, locate the annual CSV files.
+3. For this notebook, obtain the Usagers (road users) and
+   Lieux (accident locations) files for 2019–2025.
+4. Download and extract the files if necessary.
+5. Check the filenames against those listed in the notebook's
+   “How to run” section.
+
+### Local setup
+
+The current notebook uses `DATA_DIR = Path('.')`.
+
+Place the required input files in the same folder as the
+notebook and run it with that folder as the working directory.
+
+The expected annual filenames follow these patterns:
+
+- `usagers-YYYY.csv`
+- `lieux-YYYY.csv`
+
+Replace YYYY with each required year.
+
+### Reproducibility note
+
+The notebook refers to prepared location files and supplementary
+project files, including `2024-data.csv` and `DATA-AUDIT.xlsx`.
+
+The public source link above does not, by itself, provide the
+preparation steps or establish the availability of these exact
+project-specific inputs. Additional instructions are needed
+before the notebook can be reproduced from the public data alone.
+
+Input datasets are not stored in this repository because of
+their size.
 
 ## Interpretation and limitations
 
