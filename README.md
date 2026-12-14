@@ -1,113 +1,49 @@
-# Road Accidents in France — Python Data Analysis
+# Road accident in France
 
-## Overview
+Predicting the recorded injury severity of road users in French road accidents, 2019-2025.
+Severe = killed or hospitalised. Four inputs: age group, road-user role, road category, road surface.
 
-An ongoing data-science project undertaken as part of my
-Python boot camp at Liora Coding School.
+## Contents
 
-The project examines recorded injury severity among road users
-in France using multi-year road-user and location datasets.
+- `France_road_accidents_combined.ipynb`: data preparation (Part 1) and modelling (Part 2) in one notebook
+- `app/streamlit_road_accidents_france.py`: Streamlit app "Streamlit Road Accidents in France"
+- `app/step3_outputs/`: saved results used by the app (tables, plots, trained model)
+- `report/Final_Report_Road_Accidents_France.docx`: final report
 
-## Project status
+## Data
 
-Work in progress.
+The raw files are not included. Place these 15 files in the same folder as the notebook:
+- `Database -https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025`
+- `usagers-2019.csv` to `usagers-2025.csv`
+- `lieux-2019.csv` to `lieux-2025.csv`
+- `2024-data.csv` (audited only, not used in the model)
 
-The current notebook covers data preparation, data-quality
-assessment and exploratory analysis.
+## Run the notebook
 
-Modelling and model evaluation are planned and are not yet
-included.
+1. Install: `pip install pandas numpy matplotlib openpyxl scikit-learn==1.6.1 joblib`
+2. Open the notebook in Jupyter, then choose Kernel > Restart and run all.
+3. Run in order. The 2025 test cell works only after the freeze cell has run.
+4. Part 1 saves a reference table (`modelling_handover.csv`). Part 2 reads the same table from memory.
+5. Results are written to `step3_outputs/`.
 
-## Research questions
+## Run the app
 
-- How are recorded injury outcomes distributed?
-- How does the proportion killed or hospitalised vary by age,
-  road-user role, road category and road surface?
+    cd app
+    pip install streamlit pandas scikit-learn==1.6.1 joblib
+    streamlit run streamlit_road_accidents_france.py
 
-## Current work
+The app shows saved results and does not retrain. It must be started from the folder that contains `step3_outputs`.
 
-- Importing and inspecting annual datasets
-- Preparing variables and assessing data quality
-- Documenting merging and record-preservation decisions
-- Exploring patterns in recorded injury severity
-- Documenting analytical assumptions and limitations
+## Design
 
-## Tools
+- Development 2019-2023, validation 2024 (model and cut-off choice), final evaluation 2025.
+- Selected model: histogram gradient boosting, frozen cut-off about 0.10.
+- 2025 results at the frozen cut-off: AP 0.316, ROC AUC 0.678, recall 0.848, precision 0.229.
+- 2025 was explored descriptively beforehand, so it is held out from fitting and selection but is not an untouched test.
 
-Python, pandas, NumPy, Matplotlib and Jupyter Notebook.
+## Limitations
 
-## Repository contents
+Modest discrimination, four features only, no stakeholder costs, and no causal claims.
+These are recorded road users, not risk per journey. See the report and the app's Limitations page.
 
-- `Road-accidents-in-France_data-cleaning_Python.ipynb`:
-  data preparation and exploratory-analysis notebook.
-
-## Data availability
-
-## Data source and access
-
-This project uses French road-accident data published by the
-Ministère de l’Intérieur on data.gouv.fr, extracted from the
-national BAAC road-accident database administered by ONISR.
-
-Source:
-https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025
-
-Licence: Licence Ouverte / Open Licence.
-
-### Download instructions
-
-1. Open the source page above.
-2. In the dataset's files section, locate the annual CSV files.
-3. For this notebook, obtain the Usagers (road users) and
-   Lieux (accident locations) files for 2019–2025.
-4. Download and extract the files if necessary.
-5. Check the filenames against those listed in the notebook's
-   “How to run” section.
-
-### Local setup
-
-The current notebook uses `DATA_DIR = Path('.')`.
-
-Place the required input files in the same folder as the
-notebook and run it with that folder as the working directory.
-
-The expected annual filenames follow these patterns:
-
-- `usagers-YYYY.csv`
-- `lieux-YYYY.csv`
-
-Replace YYYY with each required year.
-
-### Reproducibility note
-
-The notebook refers to prepared location files and supplementary
-project files, including `2024-data.csv` and `DATA-AUDIT.xlsx`.
-
-The public source link above does not, by itself, provide the
-preparation steps or establish the availability of these exact
-project-specific inputs. Additional instructions are needed
-before the notebook can be reproduced from the public data alone.
-
-Input datasets are not stored in this repository because of
-their size.
-
-## Interpretation and limitations
-
-The unit of analysis is a source road-user record, not an accident
-or a uniquely identified person across the entire study period.
-
-No traffic-exposure denominator is available. The analysis
-therefore describes injury severity among recorded road users,
-not accident risk per journey.
-
-## My contribution
-
-## My contribution
-
-This is a group project. I wrote the code and coordinated the data-cleaning, preparation and exploratory-analysis stage presented in this notebook. Modelling and model evaluation are planned for the next phase.
-
-## Next steps
-
-- Complete modelling and evaluation
-- Finalise findings and visualisations
-- Add verified data-access and execution instructions
+Environment: Python 3.13.5, scikit-learn 1.6.1, pandas 2.2.3, seed 42.
